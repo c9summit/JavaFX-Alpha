@@ -65,6 +65,7 @@ public class ChatController {
    * @param profession the profession to set
    */
   public void setProfession(String profession) {
+    System.out.println(" test test");
     this.profession = profession;
     try {
       ApiProxyConfig config = ApiProxyConfig.readConfig();
