@@ -3,10 +3,12 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.Timer;
 
 /**
  * Controller class for the room view. Handles user interactions within the room where the user can
@@ -19,6 +21,7 @@ public class RoomController {
   @FXML private Rectangle rectPerson2;
   @FXML private Rectangle rectPerson3;
   @FXML private Rectangle rectWaitress;
+  @FXML private Label lblTimer;
 
   private static boolean isFirstTimeInit = true;
   private static GameStateContext context = new GameStateContext();
@@ -27,16 +30,20 @@ public class RoomController {
    * Initializes the room view. If it's the first time initialization, it will provide instructions
    * via text-to-speech.
    */
-  // @FXML
-  // public void initialize() {
-  //   if (isFirstTimeInit) {
-  //     TextToSpeech.speak(
-  //         "Chat with the three customers, and guess who is the "
-  //             + context.getProfessionToGuess());
-  //     isFirstTimeInit = false;
-  //   }
-  //   lblProfession.setText(context.getProfessionToGuess());
-  // }
+  @FXML
+  public void initialize() {
+    Timer timer = Timer.getInstance(120);
+    lblTimer.setText(timer.getLabel().getText());
+    lblTimer.textProperty().bind(timer.getLabel().textProperty());
+    timer.start();
+    // if (isFirstTimeInit) {
+    //   TextToSpeech.speak(
+    //       "Chat with the three customers, and guess who is the "
+    //           + context.getProfessionToGuess());
+    //   isFirstTimeInit = false;
+    // }
+    // lblProfession.setText(context.getProfessionToGuess());
+  }
 
   /**
    * Handles the key pressed event.
