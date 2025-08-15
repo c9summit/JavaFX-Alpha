@@ -78,4 +78,10 @@ public class Timer {
     this.timeRemaining = newInitialTime;
     timerLabel.setText(formatTime(timeRemaining));
   }
+
+  public void stop() {
+    if (timeline != null) {
+      timeline.stop();
+    }
+  }
 }

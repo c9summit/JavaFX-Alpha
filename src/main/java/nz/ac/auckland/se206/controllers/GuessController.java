@@ -19,6 +19,8 @@ public class GuessController {
 
   @FXML
   private void onYes() throws IOException {
+    Timer timer = Timer.getInstance();
+    timer.stop();
     App.setRoot("Guilty");
   }
 

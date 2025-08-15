@@ -3,6 +3,8 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -106,19 +108,42 @@ public class ChatController {
    * @return the response chat message
    * @throws ApiProxyException if there is an error communicating with the API proxy
    */
-  private ChatMessage runGpt(ChatMessage msg) throws ApiProxyException {
+  private void runGpt(ChatMessage msg) throws ApiProxyException {
     chatCompletionRequest.addMessage(msg);
-    try {
-      ChatCompletionResult chatCompletionResult = chatCompletionRequest.execute();
-      Choice result = chatCompletionResult.getChoices().iterator().next();
-      chatCompletionRequest.addMessage(result.getChatMessage());
-      appendChatMessage(result.getChatMessage());
-      // TextToSpeech.speak(result.getChatMessage().getContent());
-      return result.getChatMessage();
-    } catch (ApiProxyException e) {
-      e.printStackTrace();
-      return null;
-    }
+    Task<ChatMessage> gptTask =
+        new Task<ChatMessage>() {
+          @Override
+          protected ChatMessage call() throws Exception {
+            chatCompletionRequest.addMessage(msg);
+            ChatCompletionResult chatCompletionResult = chatCompletionRequest.execute();
+            Choice result = chatCompletionResult.getChoices().iterator().next();
+            chatCompletionRequest.addMessage(result.getChatMessage());
+            return result.getChatMessage();
+          }
+
+          @Override
+          protected void succeeded() {
+            Platform.runLater(
+                () -> {
+                  ChatMessage response = getValue();
+                  appendChatMessage(response);
+                  // TextToSpeech.speak(response.getContent());
+                });
+          }
+
+          @Override
+          protected void failed() {
+            Platform.runLater(
+                () -> {
+                  System.err.println("ChatGPT API call failed: " + getException().getMessage());
+                  getException().printStackTrace();
+                });
+          }
+        };
+
+    Thread thread = new Thread(gptTask);
+    thread.setDaemon(true);
+    thread.start();
   }
 
   /**
@@ -134,10 +159,49 @@ public class ChatController {
     if (message.isEmpty()) {
       return;
     }
+
     txtInput.clear();
     ChatMessage msg = new ChatMessage("user", message);
     appendChatMessage(msg);
-    runGpt(msg);
+
+    btnSend.setDisable(true);
+
+    Task<ChatMessage> gptTask =
+        new Task<ChatMessage>() {
+          @Override
+          protected ChatMessage call() throws Exception {
+            chatCompletionRequest.addMessage(msg);
+            ChatCompletionResult chatCompletionResult = chatCompletionRequest.execute();
+            Choice result = chatCompletionResult.getChoices().iterator().next();
+            chatCompletionRequest.addMessage(result.getChatMessage());
+            return result.getChatMessage();
+          }
+
+          @Override
+          protected void succeeded() {
+            Platform.runLater(
+                () -> {
+                  ChatMessage response = getValue();
+                  appendChatMessage(response);
+                  btnSend.setDisable(false);
+                  // TextToSpeech.speak(response.getContent());
+                });
+          }
+
+          @Override
+          protected void failed() {
+            Platform.runLater(
+                () -> {
+                  btnSend.setDisable(false);
+                  System.err.println("ChatGPT API call failed: " + getException().getMessage());
+                  getException().printStackTrace();
+                });
+          }
+        };
+
+    Thread thread = new Thread(gptTask);
+    thread.setDaemon(true);
+    thread.start();
   }
 
   /**
