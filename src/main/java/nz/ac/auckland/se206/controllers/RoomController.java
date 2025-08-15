@@ -9,6 +9,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.Timer;
+import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
  * Controller class for the room view. Handles user interactions within the room where the user can
@@ -36,13 +37,10 @@ public class RoomController {
     lblTimer.setText(timer.getLabel().getText());
     lblTimer.textProperty().bind(timer.getLabel().textProperty());
     timer.start();
-    // if (isFirstTimeInit) {
-    //   TextToSpeech.speak(
-    //       "Chat with the three customers, and guess who is the "
-    //           + context.getProfessionToGuess());
-    //   isFirstTimeInit = false;
-    // }
-    // lblProfession.setText(context.getProfessionToGuess());
+    if (isFirstTimeInit) {
+      TextToSpeech.speak("Click on characters to learn their perspective. ");
+      isFirstTimeInit = false;
+    }
   }
 
   /**

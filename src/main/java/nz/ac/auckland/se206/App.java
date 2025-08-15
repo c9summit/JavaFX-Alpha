@@ -62,12 +62,15 @@ public class App extends Application {
     switch (rectangleId) {
       case "rectPerson1":
         sceneName = "chat";
+        profession = "AI defendant";
         break;
       case "rectPerson2":
         sceneName = "AIWitnessChat";
+        profession = "AI witness";
         break;
       case "rectPerson3":
         sceneName = "HumanChat";
+        profession = "Human witness";
         break;
       default:
         sceneName = "chat";

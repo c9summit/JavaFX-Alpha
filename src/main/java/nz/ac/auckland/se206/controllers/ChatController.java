@@ -5,10 +5,16 @@ import java.util.HashMap;
 import java.util.Map;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
@@ -19,7 +25,6 @@ import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.Timer;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
  * Controller class for the chat view. Handles user interactions and communication with the GPT
@@ -34,6 +39,9 @@ public class ChatController {
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
+  private static boolean isFirstTimeHuman = true;
+  private static boolean isFirstTimeAiWit = true;
+  private static boolean isFirstTimeAiDef = true;
 
   /**
    * Initializes the chat view.
@@ -105,7 +113,7 @@ public class ChatController {
       Choice result = chatCompletionResult.getChoices().iterator().next();
       chatCompletionRequest.addMessage(result.getChatMessage());
       appendChatMessage(result.getChatMessage());
-      TextToSpeech.speak(result.getChatMessage().getContent());
+      // TextToSpeech.speak(result.getChatMessage().getContent());
       return result.getChatMessage();
     } catch (ApiProxyException e) {
       e.printStackTrace();
@@ -142,5 +150,33 @@ public class ChatController {
   @FXML
   private void onGoBack(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("room");
+  }
+
+  @FXML
+  private void onViewImage(ActionEvent event) {
+    try {
+      // Create new window
+      Stage imageStage = new Stage();
+      imageStage.setTitle("Evidence");
+      imageStage.initModality(Modality.APPLICATION_MODAL);
+
+      // Load and display image
+      Image image = new Image(getClass().getResourceAsStream("/images/evidence.png"));
+      ImageView imageView = new ImageView(image);
+      imageView.setFitWidth(400);
+      imageView.setFitHeight(300);
+      imageView.setPreserveRatio(true);
+
+      // Create layout
+      VBox layout = new VBox();
+      layout.getChildren().add(imageView);
+
+      Scene scene = new Scene(layout);
+      imageStage.setScene(scene);
+      imageStage.show();
+
+    } catch (Exception e) {
+      System.err.println("Error showing image: " + e.getMessage());
+    }
   }
 }

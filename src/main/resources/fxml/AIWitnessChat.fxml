@@ -13,7 +13,7 @@
   <children>
       <ImageView fitHeight="650.0" fitWidth="1006.0" layoutX="-3.0" layoutY="-109.0" pickOnBounds="true">
          <image>
-            <Image url="@../images/court.png" />
+            <Image url="@../images/aiwit.png" />
          </image>
       </ImageView>
     <TextArea fx:id="txtaChat" editable="false" layoutX="-2.0" layoutY="497.0" prefHeight="154.0" prefWidth="1006.0" wrapText="true" />
@@ -25,5 +25,6 @@
             <Font size="30.0" />
          </font>
       </Label>
+      <Button layoutX="572.0" layoutY="375.0" mnemonicParsing="false" onAction="#onViewImage" rotate="6.3" text="View Image" />
   </children>
 </AnchorPane>
