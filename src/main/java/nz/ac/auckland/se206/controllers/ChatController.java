@@ -41,9 +41,6 @@ public class ChatController {
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
-  private static boolean isFirstTimeHuman = true;
-  private static boolean isFirstTimeAiWit = true;
-  private static boolean isFirstTimeAiDef = true;
 
   /**
    * Initializes the chat view.
@@ -127,7 +124,6 @@ public class ChatController {
                 () -> {
                   ChatMessage response = getValue();
                   appendChatMessage(response);
-                  // TextToSpeech.speak(response.getContent());
                 });
           }
 
@@ -184,7 +180,6 @@ public class ChatController {
                   ChatMessage response = getValue();
                   appendChatMessage(response);
                   btnSend.setDisable(false);
-                  // TextToSpeech.speak(response.getContent());
                 });
           }
 

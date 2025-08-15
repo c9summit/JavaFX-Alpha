@@ -6,7 +6,7 @@ import nz.ac.auckland.se206.App;
 
 public class DecisionController {
   @FXML
-  public void onReturn() throws IOException {
+  public void onReturnClicked() throws IOException {
     App.setRoot("landing");
   }
 }

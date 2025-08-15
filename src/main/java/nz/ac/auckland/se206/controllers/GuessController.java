@@ -18,14 +18,14 @@ public class GuessController {
   }
 
   @FXML
-  private void onYes() throws IOException {
+  private void onYesClicking() throws IOException {
     Timer timer = Timer.getInstance();
     timer.stop();
     App.setRoot("Guilty");
   }
 
   @FXML
-  private void onNo() throws IOException {
+  private void onNoClicking() throws IOException {
     App.setRoot("NotGuilty");
   }
 }

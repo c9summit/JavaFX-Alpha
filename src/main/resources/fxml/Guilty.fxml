@@ -7,7 +7,7 @@
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.DecisionController">
    <children>
-      <Button layoutX="437.0" layoutY="325.0" mnemonicParsing="false" onAction="#onReturn" text="Return">
+      <Button layoutX="437.0" layoutY="325.0" mnemonicParsing="false" onAction="#onReturnClicked" text="Return">
          <font>
             <Font size="30.0" />
          </font>

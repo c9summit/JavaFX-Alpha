@@ -7,8 +7,8 @@
 
 <Pane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.GuessController">
    <children>
-      <Button layoutX="180.0" layoutY="254.0" mnemonicParsing="false" onAction="#onYes" prefHeight="123.0" prefWidth="237.0" text="YES" />
-      <Button layoutX="629.0" layoutY="254.0" mnemonicParsing="false" onAction="#onNo" prefHeight="123.0" prefWidth="237.0" text="NO" />
+      <Button layoutX="180.0" layoutY="254.0" mnemonicParsing="false" onAction="#onYesClicking" prefHeight="123.0" prefWidth="237.0" text="YES" />
+      <Button layoutX="629.0" layoutY="254.0" mnemonicParsing="false" onAction="#onNoClicking" prefHeight="123.0" prefWidth="237.0" text="NO" />
       <Label layoutX="312.0" layoutY="107.0" text="Is the AI guilty?" textAlignment="CENTER" underline="true">
          <font>
             <Font size="60.0" />

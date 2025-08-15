@@ -22,10 +22,10 @@ public class RoomController {
   @FXML private Rectangle rectPerson2;
   @FXML private Rectangle rectPerson3;
   @FXML private Rectangle rectWaitress;
-  @FXML private Label lblTimer;
 
   private static boolean isFirstTimeInit = true;
   private static GameStateContext context = new GameStateContext();
+  @FXML private Label lblTimer;
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
