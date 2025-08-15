@@ -9,6 +9,7 @@ import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 
 public class ConversationManager {
   private static ConversationManager instance;
+  // Store conversations in maps
   private Map<String, ChatCompletionRequest> chatRequests = new HashMap<>();
   private Map<String, StringBuilder> chatHistories = new HashMap<>();
   private Map<String, Boolean> introductionStatus = new HashMap<>();
@@ -20,6 +21,7 @@ public class ConversationManager {
     return instance;
   }
 
+  // Get the conversation
   public ChatCompletionRequest getChatRequest(String profession) throws ApiProxyException {
     if (!chatRequests.containsKey(profession)) {
       ApiProxyConfig config = ApiProxyConfig.readConfig();
