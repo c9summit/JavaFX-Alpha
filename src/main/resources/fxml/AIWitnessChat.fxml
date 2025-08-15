@@ -25,6 +25,11 @@
             <Font size="30.0" />
          </font>
       </Label>
-      <Button layoutX="572.0" layoutY="375.0" mnemonicParsing="false" onAction="#onViewImage" rotate="6.3" text="View Image" />
+      <Button fx:id="btnViewImage" layoutX="572.0" layoutY="375.0" mnemonicParsing="false" onAction="#onViewImage" rotate="6.3" text="View Image" />
+      <Label fx:id="fbLabel" layoutX="390.0" layoutY="17.0" text="Click the button to view evidence" textFill="WHITE">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
   </children>
 </AnchorPane>

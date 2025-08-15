@@ -18,11 +18,9 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
-import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.chat.openai.Choice;
-import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.Timer;
@@ -37,7 +35,9 @@ public class ChatController {
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
+  @FXML private Button btnViewImage;
   @FXML private Label lblTimer;
+  @FXML private Label fbLabel;
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
@@ -72,18 +72,23 @@ public class ChatController {
    * @param profession the profession to set
    */
   public void setProfession(String profession) {
-    System.out.println(" test test");
     this.profession = profession;
+
     try {
-      ApiProxyConfig config = ApiProxyConfig.readConfig();
-      chatCompletionRequest =
-          new ChatCompletionRequest(config)
-              .setN(1)
-              .setTemperature(0.2)
-              .setTopP(0.5)
-              .setModel(Model.GPT_4_1_MINI)
-              .setMaxTokens(100);
-      runGpt(new ChatMessage("system", getSystemPrompt()));
+      ConversationManager manager = ConversationManager.getInstance();
+
+      // Get or create chat request for this profession
+      chatCompletionRequest = manager.getChatRequest(profession);
+
+      // Restore chat history to UI
+      txtaChat.setText(manager.getChatHistory(profession));
+
+      // Send introduction only if first time
+      if (!manager.hasIntroduced(profession)) {
+        runGpt(new ChatMessage("system", getSystemPrompt()));
+        manager.markAsIntroduced(profession);
+      }
+
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
@@ -95,7 +100,11 @@ public class ChatController {
    * @param msg the chat message to append
    */
   private void appendChatMessage(ChatMessage msg) {
-    txtaChat.appendText(msg.getRole() + ": " + msg.getContent() + "\n\n");
+    String messageText = msg.getRole() + ": " + msg.getContent() + "\n\n";
+    txtaChat.appendText(messageText);
+
+    // Store in conversation manager
+    ConversationManager.getInstance().appendToHistory(profession, messageText);
   }
 
   /**
@@ -214,19 +223,17 @@ public class ChatController {
   @FXML
   private void onViewImage(ActionEvent event) {
     try {
-      // Create new window
+
       Stage imageStage = new Stage();
       imageStage.setTitle("Evidence");
       imageStage.initModality(Modality.APPLICATION_MODAL);
 
-      // Load and display image
       Image image = new Image(getClass().getResourceAsStream("/images/evidence.png"));
       ImageView imageView = new ImageView(image);
       imageView.setFitWidth(400);
       imageView.setFitHeight(300);
       imageView.setPreserveRatio(true);
 
-      // Create layout
       VBox layout = new VBox();
       layout.getChildren().add(imageView);
 
