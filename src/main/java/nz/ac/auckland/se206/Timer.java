@@ -1,5 +1,6 @@
 package nz.ac.auckland.se206;
 
+import java.io.IOException;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.control.Label;
@@ -21,9 +22,16 @@ public class Timer {
             new KeyFrame(
                 Duration.seconds(1),
                 e -> {
-                  if (timeRemaining > 0) {
+                  if (timeRemaining > 0 && timeRemaining != 10) {
                     timeRemaining--;
                     timerLabel.setText(formatTime(timeRemaining));
+                  } else if (timeRemaining == 10) {
+                    timeRemaining--;
+                    try {
+                      App.setRoot("MakeGuess");
+                    } catch (IOException e1) {
+                      e1.printStackTrace();
+                    }
                   } else {
                     timeline.stop();
                   }
@@ -57,5 +65,12 @@ public class Timer {
 
   public Label getLabel() {
     return timerLabel;
+  }
+
+  public void reset(int newInitialTime) {
+    timeline.stop();
+    this.initialTime = newInitialTime;
+    this.timeRemaining = newInitialTime;
+    timerLabel.setText(formatTime(timeRemaining));
   }
 }
