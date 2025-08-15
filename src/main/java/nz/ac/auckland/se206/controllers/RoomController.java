@@ -74,7 +74,9 @@ public class RoomController {
   @FXML
   private void handleRectangleClick(MouseEvent event) throws IOException {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
-    context.handleRectangleClick(event, clickedRectangle.getId());
+    String rectangleId = clickedRectangle.getId();
+
+    context.handleRectangleClick(event, rectangleId);
   }
 
   /**

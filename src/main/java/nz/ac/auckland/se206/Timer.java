@@ -34,6 +34,11 @@ public class Timer {
                     }
                   } else {
                     timeline.stop();
+                    try {
+                      App.setRoot("NotGuilty");
+                    } catch (IOException e1) {
+                      e1.printStackTrace();
+                    }
                   }
                 }));
     timeline.setCycleCount(Timeline.INDEFINITE);
